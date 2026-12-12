@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuevo hogar para la familia de Marina</title>
+<meta name="claude:search" content="A personal rental flat finder in Spanish and English with a red and yellow look. Region tabs, a live robot activity feed, price inputs and range, match filters, illustrated flat cards with a personal match score that learns from saves and hides, a zoomable map with price pins, a favourites view with star ratings and side-by-side comparison, a checklist and a wishes box. Like a personal Idealista.">
+<meta property="og:title" content="🏠 Pisos para Marina">
+<meta property="og:description" content="Tu buscapisos personal. Se actualiza cada hora.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light dark;--red:#c8102e;--red2:#8e0b20;--sun:#ffc400;--bg:light-dark(#faf6f2,#140f10);--card:light-dark(#fff,#211a1b);--ink:light-dark(#1c1416,#f6eeee);--soft:light-dark(#6e6264,#b8a9ab);--line:light-dark(#efe5e0,#382d2f);--good:light-dark(#127a4a,#5fd39a);--goodbg:light-dark(#e6f6ee,#15302a);--warn:light-dark(#9a5b00,#ffc46b);--warnbg:light-dark(#fff3dc,#3a2c10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+.in{max-width:1080px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(110% 90% at 90% 0%,#ffe27a 0,#ffc400 50%,#f5a300 100%);color:#1c1416;position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:end;padding-top:18px}
+.top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-weight:800}
+.pill{display:flex;background:#1c141614;border-radius:99px;padding:3px}
+.pill button{border:0;background:none;color:#1c1416;padding:7px 13px;border-radius:99px;cursor:pointer;font-weight:700;min-height:36px}
+.pill button.on{background:var(--red);color:#fff}
+.hero h1{font-size:clamp(36px,7vw,56px);line-height:1.03;margin:14px 0 8px;letter-spacing:-.03em}
+.hero p{margin:0 0 12px;font-size:17px;max-width:34em}
+#joke{font-size:15px;opacity:.9;min-height:2.6em;transition:opacity .4s}
+.regions{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 20px}
+.regions button{border:2px solid #1c141633;background:#ffffff55;color:#1c1416;border-radius:99px;padding:8px 16px;font-weight:800;cursor:pointer;min-height:42px}
+.regions button.on{background:var(--red);border-color:var(--red);color:#fff}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:720px){.hero .in{grid-template-columns:1fr}.hero svg{max-height:190px}}
+</style>
+<header class="hero"><div class="in">
+  <div class="top"><span class="logo">🏠 Nuevo hogar · familia de Marina</span><div class="pill" id="lang"><button data-l="es">ES</button><button data-l="en">EN</button></div></div>
+  <div>
+    <h1 data-t="h1"></h1>
+    <p data-t="intro"></p>
+    <p id="joke"></p>
+    <div class="regions" id="regions"></div>
+  </div>
+  <svg viewBox="0 0 420 250" aria-hidden="true">
+    <circle cx="335" cy="58" r="36" fill="#fff7d6"/>
+    <path d="M0 250V150h40v-30h30v30h20V96l40-30 40 30v154z" fill="#f08a00"/>
+    <rect x="140" y="60" width="96" height="190" rx="8" fill="#fff"/>
+    <g fill="#ffd9de"><rect x="154" y="76" width="18" height="18" rx="3"/><rect x="180" y="76" width="18" height="18" rx="3" fill="#ffc400"/><rect x="206" y="76" width="18" height="18" rx="3"/><rect x="154" y="104" width="18" height="18" rx="3"/><rect x="180" y="104" width="18" height="18" rx="3"/><rect x="206" y="104" width="18" height="18" rx="3"/><rect x="154" y="132" width="18" height="18" rx="3"/><rect x="180" y="132" width="18" height="18" rx="3"/><rect x="206" y="132" width="18" height="18" rx="3" fill="#ffc400"/></g>
+    <g fill="#c8102e"><rect x="150" y="98" width="76" height="4"/><rect x="150" y="126" width="76" height="4"/></g>
+    <rect x="246" y="110" width="110" height="140" rx="8" fill="#c8102e"/>
+    <g fill="#ffe27a"><rect x="260" y="126" width="22" height="16" rx="3"/><rect x="290" y="126" width="22" height="16" rx="3"/><rect x="320" y="126" width="22" height="16" rx="3"/><rect x="260" y="152" width="22" height="16" rx="3"/><rect x="290" y="152" width="22" height="16" rx="3"/><rect x="320" y="152" width="22" height="16" rx="3"/></g>
+    <rect x="0" y="226" width="420" height="24" fill="#4cc3ff"/><path d="M0 232q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0" stroke="#fff" stroke-width="3" fill="none"/>
+    <g transform="translate(286 186)"><path d="M6 36q-6-16 4-26l-4-10 10 6q8-3 16 0l10-6-4 10q10 10 4 26z" fill="#1c1416"/><circle cx="16" cy="18" r="2.5" fill="#ffc400"/><circle cx="30" cy="18" r="2.5" fill="#ffc400"/><path d="M44 30q14-4 12-20" stroke="#1c1416" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+    <g transform="translate(60 176)"><rect width="56" height="48" rx="10" fill="#fff"/><circle cx="18" cy="20" r="5" fill="#c8102e"/><circle cx="38" cy="20" r="5" fill="#c8102e"/><rect x="16" y="32" width="24" height="5" rx="2" fill="#1c1416"/><rect x="25" y="-12" width="6" height="12" fill="#fff"/><circle cx="28" cy="-14" r="5" fill="#ffc400"/></g>
+  </svg>
+</div></header>
+
+<style>
+.feed{background:var(--card);border-bottom:1px solid var(--line)}
+.feed .in{display:flex;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px;font-size:14px}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:#1fc46b;box-shadow:0 0 0 0 #1fc46b;animation:p 1.8s infinite}
+@keyframes p{70%{box-shadow:0 0 0 10px #1fc46b00}100%{box-shadow:0 0 0 0 #1fc46b00}}
+#feedTxt{flex:1}#feedTxt b{color:var(--red)}
+.feed button{border:1px solid var(--line);background:none;border-radius:99px;padding:6px 12px;cursor:pointer;font-size:13px;font-weight:700;min-height:36px}
+#logBox{padding:0 16px 12px;max-width:1080px;margin:0 auto;font-size:14px;color:var(--soft)}
+#logBox div{padding:4px 0;border-top:1px dashed var(--line)}
+</style>
+<section class="feed"><div class="in"><span class="dot"></span><span id="feedTxt"></span><button id="logBtn" data-t="logBtn"></button></div><div id="logBox" hidden></div></section>
+
+<style>
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-top:16px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.sum b{display:block;font-size:28px;letter-spacing:-.02em;line-height:1.2}.sum span{font-size:13px;color:var(--soft)}
+.sum div:first-child b{color:var(--red)}
+@media(max-width:600px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.learn{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#fff1c2,#ffe0e5);color:#1c1416;border-radius:16px;padding:10px 14px;margin-top:12px;font-size:14px}
+</style>
+<section class="in">
+  <div class="sum">
+    <div><b id="nNew">–</b><span data-t="sNew"></span></div>
+    <div><b id="nAll">–</b><span data-t="sAll"></span></div>
+    <div><b id="nMin">–</b><span data-t="sMin"></span></div>
+    <div><b id="nSrc">–</b><span data-t="sSrc"></span></div>
+  </div>
+  <div class="learn" id="learn" hidden><span style="font-size:22px">🧠</span><span id="learnTxt"></span></div>
+</section>
+
+<style>
+.ctl{position:sticky;top:0;z-index:500;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);padding:12px 0 8px;margin-top:6px}
+.prow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prow label{font-weight:800}
+.num{display:flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 10px;height:44px}
+.num input{width:72px;border:0;background:none;font-size:16px;font-weight:800;outline:none}
+.num:focus-within{border-color:var(--red)}
+.dual{position:relative;flex:1;min-width:200px;height:40px}
+.dual input{position:absolute;inset:0;width:100%;pointer-events:none;appearance:none;background:none;margin:0}
+.dual input::-webkit-slider-thumb{pointer-events:auto;appearance:none;width:26px;height:26px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 1px 4px #0004;cursor:pointer}
+.dual input::-moz-range-thumb{pointer-events:auto;width:22px;height:22px;border-radius:50%;background:var(--red);border:3px solid #fff;cursor:pointer}
+.track,.fill{position:absolute;top:17px;height:6px;border-radius:9px}.track{left:0;right:0;background:var(--line)}.fill{background:var(--red)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;min-height:42px}
+.chip.on{background:var(--red);color:#fff;border-color:var(--red)}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:8px}
+.more label{font-size:13px;font-weight:700;color:var(--soft);display:flex;flex-direction:column;gap:4px}
+.more input[type=range]{accent-color:var(--red)}.more select{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:16px}.more b{color:var(--ink)}
+@media(max-width:600px){.more{grid-template-columns:1fr}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:6px}
+.seg{display:flex;background:var(--line);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;border-radius:99px;padding:7px 12px;cursor:pointer;font-weight:700;font-size:14px;min-height:38px}
+.seg button.on{background:var(--card);color:var(--red);box-shadow:0 1px 3px #0002}
+</style>
+<section class="in ctl">
+  <div class="prow"><label data-t="price"></label>
+    <span class="num">€<input id="minN" type="number" inputmode="numeric" step="25" aria-label="min"></span>–
+    <span class="num">€<input id="maxN" type="number" inputmode="numeric" step="25" aria-label="max"></span>
+    <div class="dual"><div class="track"></div><div class="fill" id="fill"></div>
+      <input type="range" id="pMin" min="500" max="2000" step="25" aria-label="min"><input type="range" id="pMax" min="500" max="2000" step="25" aria-label="max"></div></div>
+  <div class="chips" id="chips"></div>
+  <div class="more" id="more" hidden>
+    <label><span data-t="mM2"></span><input type="range" id="m2" min="0" max="120" step="5" value="0"><b id="m2o"></b></label>
+    <label><span data-t="mMatch"></span><input type="range" id="mt" min="0" max="95" step="5" value="0"><b id="mto"></b></label>
+    <label><span data-t="mBeds"></span><input type="range" id="bd" min="1" max="4" step="1" value="2"><b id="bdo"></b></label>
+    <label><span data-t="mBaths"></span><select id="ba"><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
+    <label><span data-t="mSeller"></span><select id="se"></select></label>
+    <label><span data-t="mFurn"></span><select id="fu"></select></label>
+  </div>
+  <div class="row"><span id="count"></span><div class="seg" id="sort"></div><div class="seg" id="view"></div></div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:10px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 26px #7d0a1c10;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 36px #7d0a1c22}
+.pic{position:relative;aspect-ratio:16/10;overflow:hidden}
+.pic>svg{position:absolute;inset:0;width:100%;height:100%}
+.gal{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.pr{position:absolute;left:12px;bottom:12px;background:#fff;color:#1c1416;border-radius:14px;padding:5px 12px;font-weight:800;font-size:22px;box-shadow:0 4px 14px #0003}
+.pr small{font-weight:600;font-size:12px;color:#6e6264}
+.new{position:absolute;left:12px;top:12px;background:var(--sun);color:#1c1416;font-weight:800;font-size:12px;border-radius:99px;padding:4px 10px}
+.match{position:absolute;right:12px;top:12px;background:#1c1416d9;color:#fff;font-weight:800;font-size:13px;border-radius:99px;padding:4px 10px}
+.cnt{position:absolute;right:12px;bottom:12px;background:#1c1416d9;color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px}
+.heart{position:absolute;right:12px;top:46px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:19px;cursor:pointer;box-shadow:0 3px 10px #0003;color:var(--red)}
+.bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bd h3{margin:0;font-size:17px;line-height:1.3}
+.meta{font-size:14px;color:var(--soft)}
+.from{font-size:13px;color:var(--soft)}.from a{color:var(--red);font-weight:800;text-decoration:none}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--goodbg);color:var(--good)}.tag.w{background:var(--warnbg);color:var(--warn)}
+.bd p{margin:0;font-size:14px}
+.rep{background:var(--bg);border-radius:14px;padding:10px 12px;font-size:14px}.rep ul{margin:6px 0 0;padding-left:18px}
+.acts{display:flex;gap:8px;margin-top:auto;padding-top:4px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:12px;min-height:44px;padding:0 12px;font-weight:800;font-size:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink)}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff;flex:1.6}
+.empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:40px}
+</style>
+<main class="in">
+  <div class="grid" id="grid"></div>
+  <div id="mapBox" hidden><div id="lmap"></div><div id="svgmap" hidden></div><p id="mapNote"></p></div>
+  <div id="favBox" hidden></div>
+</main>
+
+<style>
+#mapBox{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:8px;margin:10px 0}
+#lmap{height:64vh;border-radius:16px}
+#svgmap svg{width:100%;height:auto;display:block}
+#mapNote{font-size:13px;color:var(--soft);margin:6px 6px 2px}
+.pp{background:var(--red);color:#fff;font:800 12px "Plus Jakarta Sans",sans-serif;border-radius:99px;padding:4px 9px;white-space:nowrap;box-shadow:0 2px 8px #0004;border:2px solid #fff;transform:translate(-50%,-50%);display:inline-block}
+.pp.lo{background:#1c1416}
+.leaflet-popup-content{font:14px "Plus Jakarta Sans",sans-serif}
+#favBox{padding:10px 0}
+.cmp{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:20px}
+.cmp table{border-collapse:collapse;width:100%;font-size:14px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:140px}
+.cmp th:first-child,.cmp td:first-child{position:sticky;left:0;background:var(--card);min-width:110px;color:var(--soft);font-weight:700}
+.cmp .best{color:var(--good);font-weight:800}
+.stars{white-space:nowrap}.stars button{border:0;background:none;font-size:22px;cursor:pointer;padding:0 1px;color:var(--sun);min-height:36px}
+</style>
+
+<style>
+.band{background:var(--card);border-top:1px solid var(--line);margin-top:26px;padding:28px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.band h2{font-size:24px;line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.band li{margin:7px 0;font-size:15px}
+.alert{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:12px 14px;margin:0 0 14px}.alert>div{flex:1}
+textarea{width:100%;min-height:90px;border-radius:14px;border:1px solid var(--line);background:var(--bg);padding:12px;font-size:16px}
+.wa{display:flex;align-items:center;justify-content:center;margin-top:10px;background:#1faa59;color:#fff;border-radius:14px;min-height:48px;font-weight:800;text-decoration:none}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ideas button{border:1px dashed var(--line);background:none;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:22px 16px 40px}
+</style>
+<section class="band"><div class="in two">
+  <div><h2 data-t="chkH"></h2><ul id="chk"></ul></div>
+  <div>
+    <div class="alert"><span style="font-size:28px">📬</span><div><b data-t="alH"></b><div id="alTxt" class="from"></div></div><a id="alBtn" class="btn" target="_blank" rel="noopener" style="flex:none" data-t="alBtn"></a></div>
+    <h2 data-t="fbH"></h2><p data-t="fbP" style="margin:0 0 6px"></p>
+    <div class="ideas" id="ideas"></div><textarea id="wish"></textarea>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener" data-t="send"></a></div>
+</div></section>
+<footer data-t="foot"></footer>
+<div id="lb" hidden style="position:fixed;inset:0;z-index:2000;background:#000e;display:flex;flex-direction:column"><button id="lbX" style="align-self:flex-end;margin:10px;width:48px;height:48px;border-radius:50%;border:0;font-size:22px;cursor:pointer">✕</button><div id="lbG" style="flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+// ---- personalise ----
+const WHATSAPP = "";                 // Alex's number, country code, no +
+const EMAIL_SHOWN = "m•••@msn.com";  // masked; real address = EMAIL_TO secret
+// ---------------------
+const FEATS=["private","garage","pool","pets","two_bathrooms","gated","terrace","storage","lift"];
+const T={
+es:{h1:"¡Hola, Marina! ❤️",intro:"Alex te ha preparado un robot buscapisos. Cada hora revisa los portales y te trae solo lo que encaja con vosotros tres (y el gato).",
+ jokes:["No duerme, no se cansa y no pide café. Tú descansa, que él busca. 😴🐈","Menos scroll, más paella. 🥘","El gato ya ha elegido su ventana favorita. 🐈‍⬛","Tu robot ha mirado más pisos hoy que un agente en un mes. 🤖","Guarda los que te gusten: el robot aprende de ti. 🧠","Si aparece el piso perfecto, lo sabrás antes que nadie. ⚡"],
+ all:"Todas",feed:(m,n)=>`<b>Robot activo</b> · última revisión ${m} · próxima en ${n} min`,logBtn:"Ver actividad",
+ sNew:"nuevos hoy",sAll:"pisos que encajan",sMin:"el más barato",sSrc:"portales revisados",
+ price:"Precio",more:"⚙️ Más filtros",mBaths:"Baños",mSeller:"Quién alquila",mFurn:"Muebles",sel:{all:"Todos",private:"Particular",agency:"Agencia",company:"Empresa / promotora"},fur:{all:"Da igual",yes:"Amueblado",semi:"Semi-amueblado",no:"Sin amueblar (trae tus muebles)"},furS:{yes:"Amueblado",semi:"Semi-amueblado",no:"Sin amueblar","?":"Muebles: preguntar"},selS:{private:"Particular",agency:"Agencia",company:"Empresa",unknown:"Anunciante: ver anuncio"},rev:"Opiniones",old:"🕘 Anteriores",gone:"YA NO ESTÁ",mM2:"Tamaño mínimo",mMatch:"Encaje mínimo",mBeds:"Habitaciones mín.",
+ f:{private:"🤝 Sin agencia",garage:"🚗 Garaje",pool:"🏊 Piscina",pets:"🐈 Mascotas OK",two_bathrooms:"🛁 2 baños",new:"✨ Nuevo"},
+ count:n=>`${n} ${n==1?"piso":"pisos"}`,best:"Para ti",cheap:"Precio",big:"Tamaño",list:"Lista",map:"Mapa",fav:n=>`♥ ${n}`,
+ go:"Ver fotos y anuncio",report:"Informe",match:"para ti",nw:"NUEVO",bed:"hab.",per:"/mes",from:"Encontrado en",also:"también en",photos:"fotos",
+ ago:m=>m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} días`,seen:"visto",
+ rpH:"Informe rápido",below:p=>`${p}% más barato por m² que la media de la zona`,above:p=>`${p}% más caro por m² que la media`,
+ ask:"Pregunta al llamar:",qs:["¿Qué incluye el precio? (comunidad, garaje, trastero)","¿Es contrato de vivienda habitual (5 años)?","¿Aceptan mascotas por escrito?","¿Cuándo se puede visitar?"],
+ empty:"Nada con estos filtros… prueba a abrir el precio 🙂",mapNote:"Toca un precio para ver el piso. Arriba a la derecha: calles o satélite. Ubicaciones aproximadas.",mapStreets:"Calles",mapSat:"Satélite",mapOff:"Vista simple (el mapa completo con calles aparece en la web publicada). Ubicaciones aproximadas.",
+ learn:l=>`Aprendiendo de ti: te gustan ${l}. Los pisos así suben en tu lista.`,
+ favH:"Tus favoritos, cara a cara",favE:"Toca ♡ en los pisos que te gusten y aquí podrás compararlos.",
+ rows:["Precio","Tamaño","€/m²","Garaje","Piscina","Baños","Mascotas","Agencia","Encaje","Tu nota",""],yes:"Sí",no:"—",agency:["Sin agencia","Agencia / ?"],open:"Abrir",
+ chkH:"✅ Antes de pagar nada",chk:["<b>Nunca pagues sin visitar</b> y sin ver el DNI del dueño o los datos de la agencia. “Estoy fuera, envíame la fianza” es una estafa.","<b>Honorarios de agencia:</b> desde la Ley de Vivienda de 2023 los paga el propietario.","<b>Fianza:</b> 1 mes por ley; garantías extra, máximo 2 meses más.","<b>“Alquiler de temporada”</b> no tiene la protección de 5 años. Pide contrato de vivienda habitual.","<b>VPPL / protegido:</b> más barato, con límites de ingresos. Pregunta pronto."],
+ alH:"Tus avisos por email",alTxt:(e,h)=>`Pisos nuevos a ${e}, juntos cada ${h} horas, con fotos. Para no agobiarte.`,alBtn:"Cambiar",alMsg:"Alex, quiero cambiar mis avisos: ",
+ fbH:"💬 ¿Qué le falta a tu robot?",fbP:"Cada idea lo hace mejor. Escríbela y se la mandas a Alex.",
+ ideas:["Colegios cerca","Metro a menos de 10 min","Solo lo mejor","Buscar también en Rivas","Que acepten gatos"],
+ send:"Enviar a Alex por WhatsApp",foot:"Hecho con 💛 por Alex (y un poquito de IA) · Se actualiza cada hora",
+ good:{Garage:"Garaje",Pool:"Piscina","Gated complex":"Urbanización","2 bathrooms":"2 baños",Lift:"Ascensor","Storage room":"Trastero",Doorman:"Portero",Terrace:"Terraza","Pets OK":"Mascotas OK","No agency":"Sin agencia"},
+ fn:{private:"sin agencia",garage:"garaje",pool:"piscina",pets:"mascotas",two_bathrooms:"2 baños",gated:"urbanización",terrace:"terraza",storage:"trastero",lift:"ascensor"},
+ warn:w=>w.replace("Over budget","Fuera de presupuesto").replace("more","más").replace("Says no pets","No admite mascotas").replace("Seasonal contract (weaker protection)","Alquiler de temporada").replace("Price not shown","Precio no indicado"),
+ logs:"es"},
+en:{h1:"Hi, Marina! ❤️",intro:"Alex built you a flat-hunting robot. Every hour it checks the rental sites and brings you only what fits the three of you (and the cat).",
+ jokes:["It doesn't sleep, doesn't get tired and doesn't ask for coffee. You rest, it searches. 😴🐈","Less scrolling, more paella. 🥘","The cat has already picked its favourite window. 🐈‍⬛","Your robot looked at more flats today than an agent does in a month. 🤖","Save the ones you like: the robot learns from you. 🧠","If the perfect flat appears, you'll know before anyone. ⚡"],
+ all:"All",feed:(m,n)=>`<b>Robot active</b> · last check ${m} · next in ${n} min`,logBtn:"See activity",
+ sNew:"new today",sAll:"flats that fit",sMin:"cheapest",sSrc:"sites checked",
+ price:"Price",more:"⚙️ More filters",mBaths:"Bathrooms",mSeller:"Who rents it",mFurn:"Furniture",sel:{all:"Anyone",private:"Private owner",agency:"Agency",company:"Company / developer"},fur:{all:"Any",yes:"Furnished",semi:"Part-furnished",no:"Unfurnished (bring your own)"},furS:{yes:"Furnished",semi:"Part-furnished",no:"Unfurnished","?":"Furniture: ask"},selS:{private:"Private owner",agency:"Agency",company:"Company",unknown:"Advertiser: see listing"},rev:"Reviews",old:"🕘 Older",gone:"NO LONGER LISTED",mM2:"Minimum size",mMatch:"Minimum match",mBeds:"Min. bedrooms",
+ f:{private:"🤝 No agency",garage:"🚗 Garage",pool:"🏊 Pool",pets:"🐈 Pets OK",two_bathrooms:"🛁 2 bathrooms",new:"✨ New"},
+ count:n=>`${n} flat${n==1?"":"s"}`,best:"For you",cheap:"Price",big:"Size",list:"List",map:"Map",fav:n=>`♥ ${n}`,
+ go:"See photos & listing",report:"Report",match:"for you",nw:"NEW",bed:"bed",per:"/month",from:"Found on",also:"also on",photos:"photos",
+ ago:m=>m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} days ago`,seen:"seen",
+ rpH:"Quick report",below:p=>`${p}% cheaper per m² than the area average`,above:p=>`${p}% pricier per m² than average`,
+ ask:"Ask when you call:",qs:["What does the price include? (fees, garage, storage)","Is it a regular 5-year home contract?","Are pets OK, in writing?","When can we visit?"],
+ empty:"Nothing with these filters… try widening the price 🙂",mapNote:"Tap a price to see the flat. Top right: streets or satellite. Locations are approximate.",mapStreets:"Streets",mapSat:"Satellite",mapOff:"Simple view (the full street map appears on the published site). Locations are approximate.",
+ learn:l=>`Learning from you: you like ${l}. Flats like that move up your list.`,
+ favH:"Your favourites, side by side",favE:"Tap ♡ on flats you like and compare them here.",
+ rows:["Price","Size","€/m²","Garage","Pool","Bathrooms","Pets","Agency","Match","Your rating",""],yes:"Yes",no:"—",agency:["No agency","Agency / ?"],open:"Open",
+ chkH:"✅ Before you pay anything",chk:["<b>Never pay before visiting</b> and seeing the owner's ID or the agency's details. “I'm abroad, send the deposit” is a scam.","<b>Agency fees:</b> since the 2023 Housing Law, the landlord pays them.","<b>Deposit:</b> 1 month by law; extra guarantees max 2 more months.","<b>“Alquiler de temporada”</b> (seasonal) lacks the 5-year protection. Ask for a regular home contract.","<b>VPPL / protected:</b> cheaper, with income limits. Ask early."],
+ alH:"Your email alerts",alTxt:(e,h)=>`New flats to ${e}, bundled every ${h} hours, with photos. Never too much.`,alBtn:"Change",alMsg:"Alex, I'd like to change my alerts: ",
+ fbH:"💬 What should your robot do next?",fbP:"Every idea makes it better. Write it and send it to Alex.",
+ ideas:["Schools nearby","Metro under 10 min","Only the best","Also search Rivas","Must accept cats"],
+ send:"Send to Alex on WhatsApp",foot:"Made with 💛 by Alex (and a little AI) · Updates every hour",
+ good:{},fn:{private:"no agency",garage:"garage",pool:"pool",pets:"pets",two_bathrooms:"2 bathrooms",gated:"gated complex",terrace:"terrace",storage:"storage",lift:"lift"},warn:w=>w,logs:"en"}};
+const st={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=st.get("lang","es"),saved=st.get("saved",[]),hidden=st.get("hidden",[]),stars=st.get("stars",{}),region=st.get("region","Madrid");
+let on=new Set(),sort="best",view="list",open=new Set(),showMore=false,D=window.__DATA__||null,lmap,layer,tileFail=0;
+const $=id=>document.getElementById(id),t=()=>T[lang];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mins=iso=>Math.max(1,Math.round((Date.now()-new Date(iso))/60000)),isNew=l=>mins(l.first_seen)<1440,fmt=n=>Number(n).toLocaleString("es-ES");
+$("pMin").value=$("minN").value=st.get("pmin",950);$("pMax").value=$("maxN").value=st.get("pmax",1300);
+
+function weights(){const w={};FEATS.forEach(k=>w[k]=0);
+  D.listings.forEach(l=>{const s=saved.includes(l.id)?1:hidden.includes(l.id)?-1:0;if(s)FEATS.forEach(k=>{if(l.features[k])w[k]+=s})});return w}
+function personal(l,w){let s=l.score;FEATS.forEach(k=>{if(l.features[k])s+=w[k]*3});return Math.max(0,Math.min(100,Math.round(s)))}
+function pool(old){return D.listings.filter(l=>(old||l.status!=="gone")&&(region==="all"||(l.region||"Madrid")===region))}
+function list(){
+  const w=weights(),a=+$("pMin").value,b=+$("pMax").value,m2=+$("m2").value,mt=+$("mt").value,bd=+$("bd").value;
+  const ba=+$("ba").value,se=$("se").value||"all",fu=$("fu").value||"all";
+  let L=pool(on.has("old")).filter(l=>!hidden.includes(l.id)&&(l.baths||1)>=ba&&(se==="all"||l.seller_type===se)&&(fu==="all"||l.furnished===fu)).map(l=>(l.p=personal(l,w),l));
+  L=L.filter(l=>(!l.price||(l.price>=Math.min(a,b)&&l.price<=Math.max(a,b)))&&(!m2||(l.m2||0)>=m2)&&l.p>=mt&&(l.bedrooms||2)>=bd);
+  for(const k of on)if(k!=="old")L=L.filter(k==="new"?isNew:l=>l.features[k]);
+  return L.sort({best:(x,y)=>y.p-x.p,cheap:(x,y)=>(x.price||9e9)-(y.price||9e9),big:(x,y)=>(y.m2||0)-(x.m2||0)}[sort]);
+}
+function art(l,i){
+  const f=l.features,v=i%4,pal=[["#ffb800","#c8102e"],["#c8102e","#ffc400"],["#f08a00","#fff3c4"],["#ffcf3a","#e8364f"]][v],[a,b]=pal;
+  const bg=["#fff6dc","#fff0f1","#fff3e0","#fffbe9"][v];
+  return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="${bg}"/>
+  <circle cx="${250-v*20}" cy="${46+v*4}" r="${26+v*3}" fill="${b==="#fff"?"#ffc400":b}" opacity=".9"/>
+  <rect x="${36+v*10}" y="${44+v*6}" width="112" height="170" rx="10" fill="${a}"/>
+  ${[0,1,2,3,4].map(r=>[0,1,2].map(c=>`<rect x="${50+v*10+c*32}" y="${58+v*6+r*26}" width="20" height="16" rx="3" fill="${(r*3+c+i)%7?"#ffffffcc":"#ffc400"}"/>`).join("")).join("")}
+  <rect x="160" y="${92-v*4}" width="${110-v*6}" height="130" rx="10" fill="#fff"/>
+  ${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${172+c*30}" y="${104-v*4+r*28}" width="18" height="16" rx="3" fill="${a}" opacity="${(r+c+i)%4?.25:.9}"/>`).join("")).join("")}
+  ${f.pool?`<rect y="176" width="320" height="24" fill="#4cc3ff"/><path d="M0 182q13-6 26 0t26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0 26 0" stroke="#fff" stroke-width="3" fill="none"/>`:`<rect y="182" width="320" height="18" fill="${a}" opacity=".35"/>`}
+  ${f.garage?`<g transform="translate(232 140)"><rect width="34" height="28" rx="8" fill="${a}"/><text x="17" y="21" text-anchor="middle" font-weight="800" font-size="18" fill="#fff" font-family="sans-serif">P</text></g>`:""}
+  ${f.pets?`<g transform="translate(170 150) scale(.7)"><path d="M6 36q-6-16 4-26l-4-10 10 6q8-3 16 0l10-6-4 10q10 10 4 26z" fill="#1c1416"/><circle cx="16" cy="18" r="2.5" fill="#ffc400"/><circle cx="30" cy="18" r="2.5" fill="#ffc400"/></g>`:""}</svg>`;
+}
+function card(l){
+  const x=t(),sv=saved.includes(l.id),avg=D.area_eur_m2,pm=l.price&&l.m2?l.price/l.m2:0,diff=pm&&avg&&(l.region||"Madrid")==="Madrid"?Math.round((1-pm/avg)*100):null,i=D.listings.indexOf(l);
+  return `<article class="card"><div class="pic">${art(l,i)}
+   ${l.photos?.length?`<div class="gal">${l.photos.map(u=>`<img src="${esc(u)}" alt="" loading="lazy" data-lb="${l.id}" onerror="this.remove()">`).join("")}</div>${l.photos.length>1?`<span class="cnt">📷 ${l.photos.length} ${x.photos}</span>`:""}`:""}
+   ${l.status==="gone"?`<span class="new" style="background:#1c1416;color:#fff">${x.gone}</span>`:isNew(l)?`<span class="new">${x.nw}</span>`:""}<span class="match">${l.p}% ${x.match}</span>
+   <button class="heart" data-sv="${l.id}" aria-label="save">${sv?"♥":"♡"}</button>
+   <span class="pr">€${fmt(l.price||0)}<small> ${x.per}</small></span></div>
+  <div class="bd"><h3>${esc(l.title)}</h3>
+   <div class="meta">${l.bedrooms||2} ${x.bed} · ${l.m2?l.m2+" m²":"? m²"}${pm?` · ${pm.toFixed(1)} €/m²`:""} · ${x.seen} ${x.ago(mins(l.first_seen))}</div>
+   <div class="from">📍 ${esc(l.zone||l.region)} · ${x.from} <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.source)}</a>${(l.also_on||[]).map(a=>` · ${x.also} <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.source)}</a>`).join("")}</div>
+   <div class="from">👤 ${esc(l.seller||x.selS[l.seller_type||"unknown"])} · 🛋 ${x.furS[l.furnished||"?"]}${l.seller&&l.seller_type!=="private"?` · <a href="https://www.google.com/search?q=${encodeURIComponent(l.seller+" opiniones")}" target="_blank" rel="noopener">🔎 ${x.rev}</a>`:""}</div>
+   <div class="tags">${l.good.map(g=>`<span class="tag">✓ ${esc(x.good[g]||g)}</span>`).join("")}${l.warnings.map(w=>`<span class="tag w">⚠ ${esc(x.warn(w))}</span>`).join("")}</div>
+   <p>${esc(lang==="es"?l.desc_es||l.description:l.description)}</p>
+   ${open.has(l.id)?`<div class="rep"><b>${x.rpH}</b><ul>${diff!==null?`<li>${diff>=0?x.below(diff):x.above(-diff)}</li>`:""}<li>${x.ask}<ul>${x.qs.map(q=>`<li>${q}</li>`).join("")}</ul></li></ul></div>`:""}
+   <div class="acts"><a class="btn go" href="${esc(l.url)}" target="_blank" rel="noopener">${x.go}</a><button class="btn" data-rp="${l.id}">${x.report}</button><button class="btn" style="flex:.45" data-hd="${l.id}" aria-label="hide">✕</button></div></div></article>`;
+}
+function pinHtml(l){return `<span class="pp ${l.p>=80?"":"lo"}">€${fmt(l.price||0)}</span>`}
+function popup(l){return `<b>€${fmt(l.price||0)}</b> · ${l.m2||"?"} m² · ${l.p}%<br>${esc(l.title)}<br><a href="${esc(l.url)}" target="_blank" rel="noopener">${t().go}</a>`}
+function drawMap(L){
+  const P=L.filter(l=>l.lat);
+  if(window.L&&tileFail<3){
+    $("lmap").hidden=false;$("svgmap").hidden=true;$("mapNote").textContent=t().mapNote;
+    if(!lmap){lmap=window.L.map("lmap",{scrollWheelZoom:true});
+      const tl=window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap",maxZoom:19});
+      const sat=window.L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{attribution:"© Esri",maxZoom:19});
+      tl.on("tileerror",()=>{if(++tileFail===3)render()});tl.addTo(lmap);
+      window.L.control.layers({[t().mapStreets]:tl,[t().mapSat]:sat},{},{position:"topright"}).addTo(lmap);
+      window.L.control.scale({imperial:false}).addTo(lmap);}
+    if(layer)layer.remove();layer=window.L.layerGroup().addTo(lmap);
+    P.forEach(l=>window.L.marker([l.lat,l.lng],{icon:window.L.divIcon({html:pinHtml(l),className:"",iconSize:[0,0]})}).addTo(layer).bindPopup(popup(l)));
+    setTimeout(()=>{lmap.invalidateSize();if(P.length)lmap.fitBounds(P.map(l=>[l.lat,l.lng]),{padding:[40,40],maxZoom:15})},60);
+    return;}
+  // fallback: drawn map from coordinates
+  $("lmap").hidden=true;$("svgmap").hidden=false;$("mapNote").textContent=t().mapOff;
+  if(!P.length){$("svgmap").innerHTML=`<div class="empty">${t().empty}</div>`;return}
+  const la=P.map(l=>l.lat),ln=P.map(l=>l.lng),[a,b,c,d]=[Math.min(...la),Math.max(...la),Math.min(...ln),Math.max(...ln)];
+  const X=v=>50+(d===c?.5:(v-c)/(d-c))*540,Y=v=>40+(b===a?.5:(b-v)/(b-a))*300;
+  $("svgmap").innerHTML=`<svg viewBox="0 0 640 380"><rect width="640" height="380" rx="14" fill="var(--goodbg)"/>
+   ${[60,140,220,300].map(y=>`<path d="M0 ${y} Q320 ${y+30} 640 ${y-10}" stroke="#ffffff99" stroke-width="10" fill="none"/>`).join("")}
+   ${P.map(l=>`<g data-go="${l.id}" style="cursor:pointer" transform="translate(${X(l.lng)} ${Y(l.lat)})"><rect x="-30" y="-13" width="60" height="24" rx="12" fill="${l.p>=80?"#c8102e":"#1c1416"}" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="sans-serif">€${l.price}</text></g>`).join("")}</svg>`;
+}
+function favs(){
+  const x=t(),F=D.listings.filter(l=>saved.includes(l.id)),w=weights();F.forEach(l=>l.p=personal(l,w));
+  if(!F.length){$("favBox").innerHTML=`<div class="empty">${x.favE}</div>`;return}
+  const minP=Math.min(...F.map(l=>l.price||9e9)),maxM=Math.max(...F.map(l=>l.m2||0)),yn=b=>b?x.yes:x.no;
+  const R=[l=>`<span class="${l.price===minP?"best":""}">€${fmt(l.price||0)}</span>`,l=>`<span class="${l.m2===maxM?"best":""}">${l.m2||"?"} m²</span>`,l=>l.price&&l.m2?(l.price/l.m2).toFixed(1):"?",
+    l=>yn(l.features.garage),l=>yn(l.features.pool),l=>l.features.two_bathrooms?"2":"1+",l=>yn(l.features.pets),l=>x.agency[l.features.private?0:1],l=>`${l.p}%`,
+    l=>`<span class="stars">${[1,2,3,4,5].map(n=>`<button data-st="${l.id}:${n}" aria-label="${n}">${(stars[l.id]||0)>=n?"★":"☆"}</button>`).join("")}</span>`,
+    l=>`<a class="btn go" href="${esc(l.url)}" target="_blank" rel="noopener">${x.open}</a>`];
+  F.sort((p,q)=>(stars[q.id]||0)-(stars[p.id]||0));
+  $("favBox").innerHTML=`<h2 style="margin:6px 0 12px">${x.favH}</h2><div class="cmp"><table><tr><th></th>${F.map(l=>`<th>${esc(l.title)}</th>`).join("")}</tr>
+   ${x.rows.map((r,i)=>`<tr><td>${r}</td>${F.map(l=>`<td>${R[i](l)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+}
+function render(){
+  const x=t();document.documentElement.lang=lang;
+  document.querySelectorAll("[data-t]").forEach(e=>{const v=x[e.dataset.t];if(typeof v==="string")e.innerHTML=v});
+  document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+  const regs=[...new Set(D.listings.map(l=>l.region||"Madrid"))];
+  $("regions").innerHTML=[...regs,"all"].map(r=>`<button class="${r===region?"on":""}" data-r="${r}">${r==="all"?x.all:"📍 "+esc(r)}</button>`).join("");
+  $("feedTxt").innerHTML=x.feed(x.ago(mins(D.updated)),Math.max(1,60-mins(D.updated)%60));
+  $("logBox").innerHTML=(D.log||[]).map(g=>`<div>${x.ago(mins(g.t))} · ${esc(g[x.logs])}</div>`).join("");
+  const P=pool(),pr=P.map(l=>l.price).filter(Boolean);
+  $("nNew").textContent=P.filter(isNew).length;$("nAll").textContent=P.length;$("nMin").textContent=pr.length?"€"+fmt(Math.min(...pr)):"–";
+  $("nSrc").textContent=new Set(D.listings.flatMap(l=>[l.source,...(l.also_on||[]).map(a=>a.source)])).size;
+  const w=weights(),liked=FEATS.filter(k=>w[k]>0).sort((a,b)=>w[b]-w[a]).slice(0,3).map(k=>x.fn[k]);
+  $("learn").hidden=!liked.length;$("learnTxt").textContent=liked.length?x.learn(liked.join(", ")):"";
+  const a=+$("pMin").value,b=+$("pMax").value,lo=Math.min(a,b),hi=Math.max(a,b);
+  if(document.activeElement!==$("minN"))$("minN").value=lo;if(document.activeElement!==$("maxN"))$("maxN").value=hi;
+  $("fill").style.left=(lo-500)/15+"%";$("fill").style.width=(hi-lo)/15+"%";
+  $("chips").innerHTML=`<button class="chip ${showMore?"on":""}" data-more="1">${x.more}</button>`+Object.entries({...x.f,old:x.old}).map(([k,v])=>`<button class="chip ${on.has(k)?"on":""}" data-f="${k}">${v}</button>`).join("");
+  for(const [id,o] of [["se",x.sel],["fu",x.fur]]){const v=$(id).value||"all";$(id).innerHTML=Object.entries(o).map(([k,t])=>`<option value="${k}">${t}</option>`).join("");$(id).value=v}
+  $("more").hidden=!showMore;$("m2o").textContent=+$("m2").value?`${$("m2").value} m²+`:"—";$("mto").textContent=`${$("mt").value}%+`;$("bdo").textContent=`${$("bd").value}+`;
+  $("sort").innerHTML=["best","cheap","big"].map(k=>`<button class="${k===sort?"on":""}" data-s="${k}">${x[k]}</button>`).join("");
+  $("view").innerHTML=`<button class="${view==="list"?"on":""}" data-v="list">${x.list}</button><button class="${view==="map"?"on":""}" data-v="map">${x.map}</button><button class="${view==="fav"?"on":""}" data-v="fav">${x.fav(saved.length)}</button>`;
+  const L=list();$("count").textContent=x.count(L.length);
+  $("grid").hidden=view!=="list";$("mapBox").hidden=view!=="map";$("favBox").hidden=view!=="fav";
+  if(view==="list")$("grid").innerHTML=L.length?L.map(card).join(""):`<div class="empty">${x.empty}</div>`;
+  else if(view==="map")drawMap(L);else favs();
+  $("chk").innerHTML=x.chk.map(c=>`<li>${c}</li>`).join("");
+  $("ideas").innerHTML=x.ideas.map(i=>`<button data-i="${esc(i)}">+ ${esc(i)}</button>`).join("");
+  $("alTxt").textContent=x.alTxt(EMAIL_SHOWN,D.notify_hours||3);
+  $("alBtn").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(x.alMsg)}`;wa();
+}
+function wa(){$("wa").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent((lang==="es"?"Alex, para mi buscapisos me gustaría: ":"Alex, for my flat finder I'd like: ")+$("wish").value)}`}
+const tog=(arr,id,key)=>{const k=arr.indexOf(id);k<0?arr.push(id):arr.splice(k,1);st.set(key,arr)};
+document.addEventListener("click",e=>{const im=e.target.closest("[data-lb]");if(im){const l=D.listings.find(z=>z.id===im.dataset.lb);
+  $("lbG").innerHTML=l.photos.map(u=>`<img src="${esc(u)}" alt="" style="flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:start">`).join("");$("lb").hidden=false;return}
+  if(e.target.closest("#lbX"))$("lb").hidden=true});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lb").hidden=true});
+document.addEventListener("click",e=>{if(e.target.closest("#lbX,[data-lb]"))return;const b=e.target.closest("button,[data-go]");if(!b)return;const d=b.dataset;
+  if(b.id==="logBtn"){$("logBox").hidden=!$("logBox").hidden;return}
+  if(d.l){lang=d.l;st.set("lang",lang)}else if(d.r){region=d.r;st.set("region",region)}
+  else if(d.more){showMore=!showMore}else if(d.f){on.has(d.f)?on.delete(d.f):on.add(d.f)}
+  else if(d.s)sort=d.s;else if(d.v)view=d.v;
+  else if(d.sv){tog(saved,d.sv,"saved");const h=hidden.indexOf(d.sv);if(h>=0){hidden.splice(h,1);st.set("hidden",hidden)}}
+  else if(d.hd){tog(hidden,d.hd,"hidden")}
+  else if(d.rp){open.has(d.rp)?open.delete(d.rp):open.add(d.rp)}
+  else if(d.st){const[id,n]=d.st.split(":");stars[id]=+n;st.set("stars",stars)}
+  else if(d.i){$("wish").value=($("wish").value?$("wish").value+", ":"")+d.i;wa();return}
+  else if(d.go){view="list";open.add(d.go);render();setTimeout(()=>document.querySelector(`[data-rp="${d.go}"]`)?.closest(".card")?.scrollIntoView({behavior:"smooth",block:"center"}),30);return}
+  else return;render()});
+const savePrice=()=>{st.set("pmin",+$("pMin").value);st.set("pmax",+$("pMax").value)};
+["pMin","pMax"].forEach(i=>$(i).addEventListener("input",()=>{render();savePrice()}));
+["m2","mt","bd","ba","se","fu"].forEach(i=>$(i).addEventListener("input",render));
+$("minN").addEventListener("change",()=>{$("pMin").value=$("minN").value;render();savePrice()});
+$("maxN").addEventListener("change",()=>{$("pMax").value=$("maxN").value;render();savePrice()});
+$("wish").addEventListener("input",wa);
+document.addEventListener("click",e=>{const g=e.target.closest(".leaflet-popup a");if(g)e.stopPropagation()},true);
+let jk=0;const joke=()=>{const j=$("joke"),a=t().jokes;j.style.opacity=0;setTimeout(()=>{j.textContent=a[jk++%a.length];j.style.opacity=.9},400)};
+setInterval(joke,6000);setInterval(()=>D&&($("feedTxt").innerHTML=t().feed(t().ago(mins(D.updated)),Math.max(1,60-mins(D.updated)%60))),60000);
+(async()=>{if(!D){try{D=await(await fetch("listings.json?"+Date.now())).json()}catch(e){D={updated:new Date().toISOString(),listings:[]}}}render();joke()})();
+}
+</script>
+</body>
+</html>

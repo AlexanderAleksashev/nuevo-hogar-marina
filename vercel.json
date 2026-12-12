@@ -1,0 +1,2 @@
+{ "buildCommand": "", "outputDirectory": "site", "cleanUrls": true,
+  "headers": [{ "source": "/listings.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }] }

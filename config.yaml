@@ -1,0 +1,77 @@
+# What we are looking for. Change anything here; the next hourly run uses it.
+search:
+  max_price: 1500          # hard limit (EUR / month)
+  target_price: 1250       # "good deal" line, gets a bonus in the score
+  min_bedrooms: 2
+  min_m2: 60
+  must_have: [garage]      # garage | pool | pets  (listings without these are hidden)
+  nice_to_have: [pool, two_bathrooms, lift, terrace, storage]
+  pets_mode: show_all      # show_all | prefer | required
+  hide_seasonal: true      # "alquiler de temporada" = weak contract, hidden by default
+
+regions:                   # region -> area names matched against listing text
+  Madrid: [Ensanche de Vallecas, La Gavia, Valdecarros, Villa de Vallecas, Puente de Vallecas,
+           Palomeras, Santa Eugenia, Vallecas, Moratalaz, Vicálvaro, Rivas-Vaciamadrid]
+  Valencia: [Benicalap, Campanar, Penya-roja, Quatre Carreres, Camí Real, Valencia]
+  Gandía: [Grau de Gandia, Playa de Gandia, Real de Gandia, Gandia]
+
+# Email summary: new flats are collected and sent together, at most every N hours.
+# The address itself is the EMAIL_TO secret on GitHub (kept out of the code).
+notify:
+  every_hours: 3
+
+# Search-result pages to check every hour. Add or remove freely.
+sources:
+  - name: Enalquiler
+    url: https://www.enalquiler.com/alquilar/alquiler-piso-garaje-villa-de-vallecas_2_27745_30.html
+    link_pattern: /alquiler_piso_madrid/
+  - name: Enalquiler
+    url: https://www.enalquiler.com/alquilar/alquiler-piso-piscina-villa-de-vallecas_2_27745_30.html
+    link_pattern: /alquiler_piso_madrid/
+  - name: Yaencontre
+    url: https://www.yaencontre.com/alquiler/pisos/madrid/distrito-villa-de-vallecas/f-piscina
+    link_pattern: /alquiler/piso/
+  - name: Yaencontre
+    url: https://www.yaencontre.com/alquiler/pisos/madrid/distrito-puente-de-vallecas
+    link_pattern: /alquiler/piso/
+  - name: Fotocasa
+    url: https://www.fotocasa.es/es/alquiler/viviendas/madrid-capital/villa-de-vallecas/l
+    link_pattern: /es/alquiler/vivienda/
+  - name: Idealista
+    url: https://www.idealista.com/alquiler-viviendas/madrid/villa-de-vallecas/con-precio-hasta_1400,de-dos-dormitorios,garaje/
+    link_pattern: /inmueble/
+  - name: Idealista (particulares)
+    url: https://www.idealista.com/alquiler-viviendas/madrid/villa-de-vallecas/con-precio-hasta_1400,de-dos-dormitorios,garaje,anuncios-de-particulares/
+    link_pattern: /inmueble/
+  - name: Enalquiler
+    url: https://www.enalquiler.com/alquilar/alquiler-pisos-moratalaz_2_27745_30.html
+    link_pattern: /alquiler_piso_madrid/
+  - name: Enalquiler
+    url: https://www.enalquiler.com/alquilar/alquiler-pisos-vicalvaro_2_27745_30.html
+    link_pattern: /alquiler_piso_madrid/
+  - name: Yaencontre
+    url: https://www.yaencontre.com/alquiler/pisos/rivas-vaciamadrid/f-piscina
+    link_pattern: /alquiler/piso/
+  - name: Enalquiler
+    url: https://www.enalquiler.com/alquilar/alquiler-piso-piscina-gandia_2_21957_48.html
+    link_pattern: /alquiler_piso_gandia/
+  - name: Enalquiler
+    url: https://www.enalquiler.com/alquilar/alquiler-piso-piscina-valencia_2_50692_48.html
+    link_pattern: /alquiler_piso_valencia/
+  # Build-to-rent companies (they own whole buildings and rent directly, no agency)
+  - name: Vivenio
+    url: https://www.vivenio.com/es/alquiler/madrid
+    link_pattern: /viviendas/
+  - name: Testa Homes
+    url: https://www.testahomes.com/alquiler-viviendas/madrid
+    link_pattern: /vivienda/
+  - name: Wallapop
+    url: https://es.wallapop.com/inmobiliaria/alquiler/madrid
+    link_pattern: /item/
+
+# Optional: an AI search pass that also reads portals that block simple scripts.
+# Turned on automatically when the ANTHROPIC_API_KEY secret exists.
+ai_search:
+  every_hours: 2          # Haiku agent runs every 2 hours
+  model: claude-haiku-5-5
+  max_searches: 4         # web searches per run (keeps cost around EUR 10-15/month)
